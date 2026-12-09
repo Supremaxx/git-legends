@@ -18,9 +18,9 @@ concurrency:
 env:
   # Préfixe des comptes de stockage, ne pas modifier
   STORAGE_PREFIX: stesgitpgit
-  CLASS_NAME: "SRC1"
-  GROUP_NAME: "G3"
-  TEAM_MEMBERS: "LE CORRE Tristan, CORBEAU Mathis, CISSE Jules Souleymane, TOULIS Georges"
+  CLASS_NAME: ${{ vars.CLASS_NAME}}
+  GROUP_NAME: ${{ vars.GROUP_NAME}}
+  TEAM_MEMBERS: ${{ vars.TEAM_MEMBERS}}
 
 jobs:
   deploy:
@@ -83,6 +83,7 @@ jobs:
 
       - name: Déployer sur Azure
         env:
+        
           # az lit directement AZURE_STORAGE_ACCOUNT et AZURE_STORAGE_SAS_TOKEN
           AZURE_STORAGE_SAS_TOKEN: ${{ secrets.AZURE_STORAGE_SAS_TOKEN }}
         run: |
